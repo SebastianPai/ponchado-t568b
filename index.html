@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu primer cable T568B: que se vea bien no basta</title>
+<meta name="description" content="Guía multimedia para ponchar, inspeccionar y diagnosticar un cable de red directo T568B. Técnico en Sistemas Teleinformáticos, 10.º grado.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="portada">
+  <img src="img/mesa.jpg" alt="Mesa de taller con ponchadora, pelacables, gafas de seguridad, probador de dos piezas, conectores RJ45 y un rollo de cable UTP gris." width="1344" height="756">
+  <div class="portada-txt">
+    <p class="ref">Actividad A3 · Verificación del funcionamiento de la red de datos</p>
+    <h1>Tu primer cable T568B</h1>
+    <p class="bajada">Que se vea bien no basta. Hoy haces un cable de red, lo pruebas y averiguas por qué falla cuando falla.</p>
+    <a class="boton" href="#mira">Empezar</a>
+  </div>
+</header>
+
+<nav class="etapas" aria-label="Etapas de la guía">
+  <a href="#mira">Mira</a><a href="#haz">Haz</a><a href="#inspecciona">Inspecciona</a><a href="#diagnostica">Diagnostica</a><a href="#registra">Registra</a>
+</nav>
+
+<main id="contenido">
+<section class="antes">
+  <div>
+    <h2>Al terminar podrás</h2>
+    <ul>
+      <li>ponchar un cable directo con el orden T568B en los dos extremos;</li>
+      <li>comprobarlo con el probador y leer sus luces;</li>
+      <li>explicar la causa de una falla y corregirla.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Ten a mano</h2>
+    <ul>
+      <li>Gafas, ponchadora y pelacables</li>
+      <li>Un metro de cable UTP y cuatro conectores RJ45 (dos de repuesto)</li>
+      <li>Probador de red y regla</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mira">
+  <h2 class="etapa">Mira <span>15 min</span></h2>
+  <p class="entra">Ve el vídeo completo una vez. Después repítelo y páralo en cada paso mientras preparas tu cable.</p>
+  <video controls preload="metadata" poster="img/portada_video.jpg" playsinline>
+    <source src="video/ponchado_t568b.mp4" type="video/mp4">
+    Tu navegador no puede reproducir el vídeo. Lee la transcripción de abajo.
+  </video>
+  <details class="trans"><summary>Leer la transcripción</summary><div id="trans"></div></details>
+</section>
+
+<section id="haz">
+  <h2 class="etapa">Haz <span>75 min</span></h2>
+  <p class="entra">Trabajen en parejas: una persona poncha y la otra revisa. Cambien en el segundo extremo. No pases de un paso al siguiente sin marcar la revisión.</p>
+  <label class="gris"><input type="checkbox" id="gris"> Ver los dibujos sin color</label>
+  <p class="nota">¿Confundes algunos colores? Antes de destrenzar, pega en cada par un trozo de cinta con su número (1 a 4). Después solo tienes que distinguir el hilo rayado del sólido.</p>
+  <ol id="pasos"></ol>
+</section>
+
+<section id="inspecciona">
+  <h2 class="etapa">Inspecciona <span>15 min</span></h2>
+  <p class="entra">Estas dos fotos las creó una inteligencia artificial, y las dos tienen un fallo. Encuéntralo antes de ponchar el tuyo.</p>
+  <div class="foto" data-ok="1">
+    <img src="img/conector_corregido.jpg" alt="Conector RJ45 visto por los contactos, con la punta arriba. Hilos de izquierda a derecha: rayado naranja, naranja, rayado verde, azul, rayado azul, verde, rayado marrón y marrón. La cubierta gris apenas asoma en la entrada del conector." width="864" height="1152">
+    <div>
+      <h3>¿Aprobarías este conector?</h3>
+      <div class="ops">
+        <button data-f="El orden de colores sí es correcto, pero mira más abajo: ¿hasta dónde llega la cubierta gris?">Sí, los colores están en orden</button>
+        <button data-f="Exacto. La cubierta apenas entra, así que la cuña del conector no la sujeta. Además, quedan demasiados hilos rectos, sin trenzar. Al primer tirón, el cable se suelta. Solución: corta, deja 13 mm como máximo y vuelve a insertar.">No, la cubierta casi no entra</button>
+        <button data-f="Compáralo con el paso 3: rayado naranja, naranja, rayado verde, azul, rayado azul, verde, rayado marrón, marrón. El orden es correcto. El fallo está en otra parte.">No, el orden está mal</button>
+      </div>
+      <p class="resp" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="foto" data-ok="1">
+    <img src="img/conector_espejo.jpg" alt="Conector RJ45 visto desde la punta, con los contactos arriba y la pestaña abajo. El cable se aleja hacia el fondo. De izquierda a derecha se ven los hilos desde el rayado naranja hasta el marrón." width="864" height="1152">
+    <div>
+      <h3>Aquí la punta mira hacia ti. ¿Dónde está el pin 1?</h3>
+      <div class="ops">
+        <button data-f="Eso pasa cuando el cable viene hacia ti. Aquí el conector está girado: toma uno real, ponlo en esta posición y vuelve a mirar.">A la izquierda</button>
+        <button data-f="Exacto. Desde la punta todo se ve en espejo: el pin 1 queda a la derecha y ahí está el hilo marrón. Este conector no es T568B, aunque lo parezca. Regla: contactos hacia ti, punta arriba y cable abajo; entonces el pin 1 está a la izquierda.">A la derecha</button>
+      </div>
+      <p class="resp" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="diagnostica">
+  <h2 class="etapa">Diagnostica <span>30 min</span></h2>
+  <p class="entra">Cinco cables del banco de fallas. Primero <strong>predice</strong> qué pasará, luego <strong>observa</strong> las luces y por último <strong>explica</strong> la causa.</p>
+  <div class="banco">
+    <div class="pestanas" role="group" aria-label="Elige un cable"></div>
+    <div class="caso">
+      <div class="lamina" id="prob"></div>
+      <div id="caso"></div>
+    </div>
+  </div>
+  <p class="nota">Las luces cambian un poco según el modelo de probador. Comprueba siempre con el de tu taller.</p>
+</section>
+
+<section id="registra">
+  <h2 class="etapa">Registra <span>75 min</span></h2>
+  <p class="entra">Elige tu reto, haz el cable y anota lo que encuentres. Una falla bien explicada vale tanto como un cable que funciona a la primera.</p>
+  <table class="retos">
+    <thead><tr><th scope="col">Reto</th><th scope="col">Qué haces</th><th scope="col">Con qué ayuda</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Base</th><td>Un cable directo T568B que pase la prueba.</td><td>Esta guía, el vídeo y tu pareja.</td></tr>
+      <tr><th scope="row">Intermedio</th><td>El cable directo sin mirar el paso 3 y la explicación de una falla del banco.</td><td>Solo la lista de revisión.</td></tr>
+      <tr><th scope="row">Avanzado</th><td>Reparar un cable con falla y acompañar a otra pareja como monitor.</td><td>Tu bitácora.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Mi bitácora de fallas</h3>
+  <p class="nota">Se guarda solo en este navegador. No escribas nombres ni datos personales.</p>
+  <div class="scroll"><table class="bita"><thead><tr><th scope="col">Cable</th><th scope="col">Qué luces vi</th><th scope="col">Causa probable</th><th scope="col">Qué corregí</th></tr></thead><tbody id="bita"></tbody></table></div>
+  <p class="acc"><button class="boton sec" id="mas">Añadir fila</button> <button class="boton" id="imp">Imprimir o guardar en PDF</button></p>
+
+  <h3>Revisa el cable de otra pareja</h3>
+  <ul class="coeva">
+    <li>El orden es T568B en los dos extremos.</li>
+    <li>La cubierta entra en el conector y la cuña la sujeta.</li>
+    <li>El tramo sin trenzar mide 13 mm o menos.</li>
+    <li>En el probador, las ocho luces encienden en el mismo orden.</li>
+  </ul>
+  <p>Si cumple los cuatro puntos, está <strong>Logrado</strong>. Es <strong>Destacado</strong> si, además, la pareja corrigió una falla propia y sabe explicar la causa.</p>
+</section>
+
+<section class="final">
+  <details><summary>Para el instructor</summary>
+    <p><strong>Dónde encaja.</strong> Apoya la actividad A3 (apropiación, 3,5 h) de la secuencia sobre cable UTP y conectorización RJ45: Técnico en Sistemas Teleinformáticos (233108 V1), competencia 280102129, RAP 01. Trabaja el objetivo 3 y aporta evidencias para el criterio R3 de la rúbrica.</p>
+    <p><strong>Cómo usarla.</strong> Proyecta el vídeo, deja la guía abierta en un equipo por pareja y reparte los cables del banco de fallas. El paso 5 es tu punto de control: ninguna pareja poncha sin tu visto bueno, porque el ponchado no se puede deshacer.</p>
+    <p><strong>Sin internet.</strong> Descarga la carpeta completa y abre <code>index.html</code>. Todo funciona sin conexión.</p>
+    <p><strong>Lo que no hace.</strong> El probador simulado no sustituye la práctica ni el juicio evaluativo.</p>
+  </details>
+  <details><summary>Fuentes y créditos</summary>
+    <ul class="fuentes">
+      <li>Fluke Networks. (2014). <a href="https://www.flukenetworks.com/knowledge-base/applicationstandards-articles-copper/terminating-category-6-5e-and-5-connector">Terminating a Category 6, 5e and 5 connector</a>. Límite de 13 mm.</li>
+      <li>Fluke Networks. (2014). <a href="https://www.flukenetworks.com/knowledge-base/microscanner2/diagnosing-wiremap-faults-microscanner2">Diagnosing wiremap faults</a>. Causas de cada falla.</li>
+      <li>Fluke Networks. (2018). <a href="https://www.flukenetworks.com/blog/cabling-chronicles/wire-map-testing-it-s-not-all-about-color">Wire map testing: It's not all about color</a>. Par dividido.</li>
+      <li>Fiber Optic Association. (s. f.). <a href="https://www.foa.org/tech/ref/premises/wiremap.html">Testing UTP premises cabling: Wiremap</a> y <a href="https://www.foa.org/tech/ref/premises/term.html">UTP cabling termination</a>.</li>
+      <li>González, M. (2012). <a href="https://www.xatakamovil.com/conectividad/cables-de-red-guia-para-montar-nuestro-propio-cable">Cómo hacer nuestro propio cable de red paso a paso</a>. Xataka Móvil. Solo el pelado de 3 cm; su consejo de destrenzar al máximo se descartó.</li>
+    </ul>
+    <p>Autor: Jhon Sebastian Pai Rodriguez. Fotografías generadas con Gemini. Ilustraciones, animación y código generados con Claude. Fuentes analizadas con NotebookLM. Contenido técnico revisado por el autor. Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>.</p>
+  </details>
+</section>
+</main>
+<script src="escenas.js"></script>
+<script src="guia.js"></script>
+</body>
+</html>
