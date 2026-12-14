@@ -79,4 +79,5 @@ Cambios tras las pruebas:
 
 - Los subtítulos no se veían al abrir la guía sin internet. Se incrustaron en el código.
 - Se eliminó la frase «es el error más común», sobre el orden del hilo verde, porque ninguna fuente la respaldaba.
+- La voz del vídeo es la del autor, sin voces generadas con IA. Claude cortó las tomas repetidas, niveló el volumen y ajustó la animación a la grabación.
 - El vídeo dice que el probador «comprueba la conexión, pero no certifica la velocidad», en línea con la Actividad 1.
