@@ -81,7 +81,7 @@
   };
   const X = i => 480 + (i - 3.5) * 104;
   E.ordenar = p => PINES.map((h, i) => {
-    const q = ease((p - .04 - i * .105) / .07), x = X(i); if (q <= 0) return T(x, 570, h.pin, 46, { a: 'middle', w: 700, f: GRIS });
+    const q = ease((p - .2 - i * .0957) / .04), x = X(i); if (q <= 0) return T(x, 570, h.pin, 46, { a: 'middle', w: 700, f: GRIS });
     return `<g opacity="${q}" transform="translate(0 ${(1 - q) * -50})">${hilo(`M${x} 70 V500`, h.c, h.ray, 44)}</g>` + T(x, 570, h.pin, 54, { a: 'middle', w: 700 }) +
       T(x, 612, h.ray ? 'rayado' : 'sólido', 25, { a: 'middle', op: q }) + T(x, 644, NOM[h.c], 25, { a: 'middle', op: q }) + T(x, 680, 'par ' + h.par, 25, { a: 'middle', op: q, w: 700 });
   }).join('');
